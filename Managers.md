@@ -1,6 +1,5 @@
 ## Engine Managers
-
-The engine owns instances of the following manager classes:
+This section contains all the managers the Engine owns:
 * Asset_Manager
   * Used to create assets (specialized representations of files from disk).
 * Material_Manager

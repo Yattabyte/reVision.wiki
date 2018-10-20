@@ -1,11 +1,15 @@
 ## Engine Assets
+### Engine assets are an encapsulation of a file or set of related files that are found within the application subdirectory.
+Different file types need to be handled in different ways. Assets are designed to be ultra-efficient. We sort and store them within an asset manager, and we share them whenever possible to avoid redundant disk reads. Lastly, all assets supported thus far support multithreading, as to avoid locking the main thread.
 
-This section contains all of the asset types the engine currently supports.
-* Asset
+Here's a list of all asset types the engine currently supports.
 * Asset_Collider
 * Asset_Config
 * Asset_Cubemap
+* Asset_Image
+* Asset_Level
 * Asset_Material
+* Asset_Mesh
 * Asset_Model
 * Asset_Primitive
 * Asset_Shader
@@ -14,17 +18,6 @@ This section contains all of the asset types the engine currently supports.
 * Asset_Texture
 
 ## New Assets
-
-All assets have at least 4 static functions (see below).
-These functions require at least the same 2 parameters, a pointer to the Engine object, and a reference to the shared pointer holding the asset.
-The asset's create function must be mapped in the asset manager's constructor.
-
- * CreateDefault(...)	
-   * Used when file missing/corrupt.
- * Create(...)	
-   * Mapped in the asset manager (call the asset manager to create).
- * Initialize(...)	
-   * Used to load asset from disk and any other processing that can occur on a separate thread.
- * Finalize(...)	
-   * Any final processing that must occur on the main thread.\n
- 
+All assets have provide the following functionality - a static Create(...) function, and an overridden virtual initialize(...) function: 
+ * `Shared_Asset_Shader	Asset_Shader::Create(	Engine * engine, const std::string & filename, const bool & threaded	)`
+ * `void Asset_Shader::initialize(	Engine * engine, const std::string & relativePath	)`

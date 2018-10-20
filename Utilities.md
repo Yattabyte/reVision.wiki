@@ -10,17 +10,21 @@ The most predominant ones include:
 * IO Classes:
   * Image_IO
     * Image Importing using FreeImage.
-  * Model_IO
-    * Model Importing ussing ASSIMP.
+  * Level_IO
+    * Level Importing.
+  * Mesh_IO
+    * Model Importing using ASSIMP.
   * Text_IO
     * Plaintext importing.
 
 * OpenGL Helper Classes:
   * DynamicBuffer
     * Buffer Object Encapsulation, but can change in size.
-  * FrameBuffer
+  * FBO_Base
     * Frame Buffer Object Encapsulation.
   * StaticBuffer
     * Buffer Object Encapsulation, static in size.
+  * StaticMappedBuffer
+    * Buffer Object Encapsulation, static in size, mapped to local memory.
   * VectorBuffer
     * Like the std::vector class, encapsulates a dynamic buffer in a templated fashion, allowing adding/removing of elements as the way to interact with.

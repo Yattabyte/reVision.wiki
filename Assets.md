@@ -1,23 +1,45 @@
-## Engine Assets
-### Engine assets are an encapsulation of a file or set of related files that are found within the application subdirectory.
-Different file types need to be handled in different ways. Assets are designed to be ultra-efficient. We sort and store them within an asset manager, and we share them whenever possible to avoid redundant disk reads. Lastly, all assets supported thus far support multithreading, as to avoid locking the main thread.
+# Engine Assets
+Assets are an encapsulation of a file or set of related files that are found within the application subdirectory.
+The Asset class exists so that we can perform common operations on sets of files, and avoid reading them from disk multiple times.
+Assets processing is multithreaded, and can be queried for completion anywhere.
 
-Here's a list of all asset types the engine currently supports.
-* Asset_Collider
-* Asset_Config
-* Asset_Cubemap
-* Asset_Image
-* Asset_Level
-* Asset_Material
-* Asset_Mesh
-* Asset_Model
-* Asset_Primitive
-* Asset_Shader
-* Asset_Shader_Geometry
-* Asset_Shader_Pkg
-* Asset_Texture
+## Asset Types:
+* Auto_Model - Basic model ready for rendering
+* Collider - Basic model ready for physics
+* Config - Configuration object for user preferences
+* Cubemap - Cubemap texture ready for rendering
+* Image - Basic image
+* Material - PBR material ready for rendering
+* Mesh - Basic mesh
+* Model - Full 3D model ready for rendering
+* Shader - Full shader program ready for rendering
+* Shader_Geometry - Full shader program with geometry stage ready for rendering
+* Shader_Pkg - Shader package
+* Sound - Sound object ready for playback
+* Texture - Texture object ready for rendering
 
-## New Assets
-All assets have provide the following functionality - a static Create(...) function, and an overridden virtual initialize(...) function: 
- * `Shared_Asset_Shader	Asset_Shader::Create(	Engine * engine, const std::string & filename, const bool & threaded	)`
- * `void Asset_Shader::initialize(	Engine * engine, const std::string & relativePath	)`
+## Usage Example
+```c++
+#include "Assets/Shader"
+#include "Assets/Auto_Model"
+
+// Initialize Assets
+Shared_Shader shader(engine, "My Shader");
+Shared_Auto_Model quad(engine, "quad");
+...
+
+// Check readiness
+if (shader.ready() && quad.ready()) {
+    // Use assets
+    shader.bind();
+    quad.bind();
+    ... render ...
+}
+
+// Alternative
+if (Asset::All_Ready(shader, quad)) {
+    ...
+}
+```
+
+

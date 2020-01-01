@@ -1,10 +1,9 @@
-## Engine Managers
-This section contains all the managers the Engine owns:
-* Asset_Manager
-  * Used to create assets (specialized representations of files from disk).
-* Material_Manager
-  * Holds PBR materials, exposing them to shaders, sharing them with multiple models/surfaces.
+# Engine Managers
+
+The engine has some higher-order classes which may be accessed whenever:
+* AssetManager
+  * Used in asset creation, destruction, accessing. Generally only used assets or the engine itself.
 * Message_Manager
   * Used to print messages/error reports to the console/command line.
-* Model_Manager
-  * Creates/destroys models, exposing them to shaders.
+* Sound_Manager
+  * Used in the playback of sounds.

@@ -1,5 +1,5 @@
 # Engine Assets
-Assets are an encapsulation of a file or set of related files that are found within the application subdirectory.
+Assets are an encapsulation of a file or set of related files that are found within the application directory.
 The Asset class exists so that we can perform common operations on sets of files, and avoid reading them from disk multiple times.
 Assets processing is multithreaded, and can be queried for completion anywhere.
 
